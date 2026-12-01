@@ -1,18 +1,18 @@
 {
   "loteria": "supersete",
   "nome": "Super Sete",
-  "atualizado_em": "2026-11-14T21:56:49-03:00",
-  "data_corrente": "2026-11-14",
+  "atualizado_em": "2026-12-01T18:56:12-03:00",
+  "data_corrente": "2026-12-01",
   "concursos": 922,
   "ultimo_concurso": 922,
   "data_ultimo_concurso": "2026-11-13",
-  "selic_ate": "2026-11-13",
+  "selic_ate": "2026-12-01",
   "regras_ir_conferidas": true,
   "regras_ir_pendentes": [],
   "totais": {
     "bruto_nominal": 275672564.11,
-    "bruto_corrigido": 413260943.16,
+    "bruto_corrigido": 415575571.61,
     "ir_nominal": 43384576.2,
-    "ir_corrigido": 64759689.0
+    "ir_corrigido": 65122400.8
   }
 }
