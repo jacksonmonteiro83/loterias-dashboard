@@ -1,0 +1,18 @@
+name: Diagnostico 403 (temporario)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "IP: $(curl -s -m 20 https://api.ipify.org)"
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          t() { echo "=== $*"; curl -sS -m 40 -i "$@" | head -c 900; echo; }
+          t -A "$UA" -H "Accept: application/json" -H "Referer: https://loterias.caixa.gov.br/" https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena
+          t -A "$UA" https://servicebus3.caixa.gov.br/portaldeloterias/api/megasena
+          t -A "$UA" "https://servicebus2.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena"
+          t https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena
+          t -A "$UA" https://loteriascaixa-api.herokuapp.com/api/megasena/latest
+          t -A "$UA" https://api.guidi.dev.br/loteria/megasena/ultimo
