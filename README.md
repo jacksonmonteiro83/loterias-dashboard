@@ -37,6 +37,14 @@ python -m http.server -d docs 8000       # abre http://localhost:8000
 python tests/test_pipeline.py            # teste sem rede, dados sintéticos
 ```
 
+## Fonte dos dados e plano B
+
+A coleta usa a API da Caixa. Desde 12/2026 a Caixa bloqueia (HTTP 403, anti-bot) os servidores do GitHub Actions. Quando isso
+acontece, o script passa a usar o espelho público `loteriascaixa-api.herokuapp.com` (projeto comunitário que republica os
+resultados da Caixa, com os mesmos prêmios por faixa e a arrecadação). Os concursos já gravados vêm da Caixa; só os novos
+(e os 3 últimos, que são rebaixados a cada rodada) podem vir do espelho. Se o espelho sair do ar e a Caixa seguir bloqueada,
+a coleta falha e o painel mostra os dados da última rodada boa.
+
 ## Método de cálculo
 
 - **Bruto da faixa** = ganhadores × prêmio por ganhador (valor informado pela Caixa, tratado como bruto).

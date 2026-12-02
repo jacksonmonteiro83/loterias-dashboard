@@ -132,6 +132,8 @@ def main(destino=None):
 
     # plano B: consulta do 'ultimo' falha (HTTP 500) -> acha o ultimo por sondagem
     def get_fake(url, tentativas=5):
+        if "loteriascaixa-api" in url:
+            raise RuntimeError("espelho fora do ar")
         if url.endswith("/megasena"):
             raise RuntimeError("HTTP 500")
         n = int(url.rsplit("/", 1)[1])
@@ -144,6 +146,19 @@ def main(destino=None):
         assert real.fetch_ultimo("megasena") == 3
     finally:
         update.fetch_ultimo = original_fu; update._get_json = update_get
+
+    # plano C: a Caixa bloqueia (HTTP 403) e o espelho responde
+    espelho = {"concurso": 3, "data": "29/10/2026", "dezenas": ["01"], "acumulou": False, "valorArrecadado": 10.0,
+               "local": "x", "premiacoes": [{"descricao": "6 acertos", "faixa": 1, "ganhadores": 2, "valorPremio": 500000.0}]}
+    def get_bloqueado(url, tentativas=5):
+        if "loteriascaixa-api" in url:
+            return espelho
+        raise RuntimeError("HTTP 403")
+    real._get_json = get_bloqueado
+    real._CAIXA_BLOQUEADA = False
+    assert real.fetch_ultimo("megasena") == 3
+    c = real.enxugar(real.fetch_concurso("megasena", 3))
+    assert c["numero"] == 3 and c["data"] == "2026-10-29" and c["faixas"][0]["ganhadores"] == 2
     print("OK: pipeline validado. Saida em", raiz)
 
 

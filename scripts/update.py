@@ -152,18 +152,64 @@ def ultimo_por_sondagem(slug):
     return lo
 
 
+ESPELHO = "https://loteriascaixa-api.herokuapp.com/api"   # espelho publico (comunitario) dos resultados da Caixa
+
+
+def _do_espelho(c):
+    """Converte um concurso do espelho para o formato da API da Caixa (o que 'enxugar' espera)."""
+    return {
+        "numero": c["concurso"], "dataApuracao": c["data"],
+        "listaDezenas": c.get("dezenas") or [], "acumulado": bool(c.get("acumulou", False)),
+        "valorArrecadado": c.get("valorArrecadado") or 0, "localSorteio": c.get("local") or "",
+        "listaRateioPremio": [{"faixa": f["faixa"], "descricaoFaixa": f["descricao"],
+                               "numeroDeGanhadores": f["ganhadores"], "valorPremio": f["valorPremio"]}
+                              for f in (c.get("premiacoes") or [])],
+    }
+
+
+def _espelho(slug, n=None):
+    """Plano B quando a Caixa bloqueia (HTTP 403) os servidores do GitHub, o que passou a ocorrer em 12/2026."""
+    c = _get_json(f"{ESPELHO}/{slug}/{'latest' if n is None else n}", tentativas=4)
+    return _do_espelho(c) if isinstance(c, dict) and "concurso" in c else None
+
+
+_CAIXA_BLOQUEADA = False   # depois da primeira falha, vai direto ao espelho (cada tentativa na Caixa leva minutos)
+
+
 def fetch_ultimo(slug):
+    global _CAIXA_BLOQUEADA
     try:
-        res = _get_json(f"{base_api(slug)}/{slug}")
-        if isinstance(res, dict) and "numero" in res:
-            return int(res["numero"])
+        if not _CAIXA_BLOQUEADA:
+            res = _get_json(f"{base_api(slug)}/{slug}", tentativas=3)
+            if isinstance(res, dict) and "numero" in res:
+                return int(res["numero"])
+        else:
+            raise RuntimeError("Caixa bloqueada nesta execucao")
     except RuntimeError as e:
-        print(f"[{slug}] consulta do ultimo concurso falhou ({e}); sondando...", file=sys.stderr)
+        _CAIXA_BLOQUEADA = True
+        print(f"[{slug}] consulta do ultimo concurso falhou ({e}); tentando o espelho...", file=sys.stderr)
+        try:
+            c = _espelho(slug)
+            if c:
+                return int(c["numero"])
+        except RuntimeError as e2:
+            print(f"[{slug}] espelho tambem falhou ({e2}); sondando...", file=sys.stderr)
     return ultimo_por_sondagem(slug)
 
 
 def fetch_concurso(slug, n):
-    return _get_json(f"{base_api(slug)}/{slug}/{n}")
+    global _CAIXA_BLOQUEADA
+    try:
+        if _CAIXA_BLOQUEADA:
+            raise RuntimeError("Caixa bloqueada nesta execucao")
+        return _get_json(f"{base_api(slug)}/{slug}/{n}", tentativas=3)
+    except RuntimeError as e:
+        _CAIXA_BLOQUEADA = True
+        print(f"[{slug}] concurso {n} falhou na Caixa ({e}); usando o espelho", file=sys.stderr)
+        c = _espelho(slug, n)
+        if c is None:
+            raise
+        return c
 
 
 def fetch_selic(ini, fim):
