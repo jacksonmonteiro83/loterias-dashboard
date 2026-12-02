@@ -1,4 +1,4 @@
-name: Diagnostico 403 (temporario)
+name: Diagnostico espelho (temporario)
 on: workflow_dispatch
 permissions:
   contents: read
@@ -7,12 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "IP: $(curl -s -m 20 https://api.ipify.org)"
-          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-          t() { echo "=== $*"; curl -sS -m 40 -i "$@" | head -c 900; echo; }
-          t -A "$UA" -H "Accept: application/json" -H "Referer: https://loterias.caixa.gov.br/" https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena
-          t -A "$UA" https://servicebus3.caixa.gov.br/portaldeloterias/api/megasena
-          t -A "$UA" "https://servicebus2.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena"
-          t https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena
-          t -A "$UA" https://loteriascaixa-api.herokuapp.com/api/megasena/latest
-          t -A "$UA" https://api.guidi.dev.br/loteria/megasena/ultimo
+          B=https://loteriascaixa-api.herokuapp.com/api
+          for s in megasena lotofacil quina lotomania duplasena timemania diadesorte supersete maismilionaria; do
+            echo "=== $s latest"; curl -sS -m 40 "$B/$s/latest" | head -c 1800; echo
+          done
+          echo "=== megasena/1"; curl -sS -m 40 "$B/megasena/1" | head -c 900; echo
+          echo "=== megasena/3000"; curl -sS -m 40 "$B/megasena/3000" | head -c 1500; echo
+          echo "=== quina/1 (1994)"; curl -sS -m 40 "$B/quina/1" | head -c 600; echo
+          echo "=== lista megasena tamanho"; curl -sS -m 60 "$B/megasena" | python3 -c "import sys,json;d=json.load(sys.stdin);print(len(d), d[0]['concurso'], d[-1]['concurso'])"
