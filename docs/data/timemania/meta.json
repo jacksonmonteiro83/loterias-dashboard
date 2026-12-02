@@ -1,18 +1,18 @@
 {
   "loteria": "timemania",
   "nome": "Timemania",
-  "atualizado_em": "2026-12-01T22:37:38-03:00",
-  "data_corrente": "2026-12-01",
-  "concursos": 2467,
-  "ultimo_concurso": 2467,
-  "data_ultimo_concurso": "2026-11-12",
+  "atualizado_em": "2026-12-02T07:57:04-03:00",
+  "data_corrente": "2026-12-02",
+  "concursos": 2475,
+  "ultimo_concurso": 2475,
+  "data_ultimo_concurso": "2026-12-01",
   "selic_ate": "2026-12-01",
   "regras_ir_conferidas": true,
   "regras_ir_pendentes": [],
   "totais": {
-    "bruto_nominal": 2066509729.79,
-    "bruto_corrigido": 4928881288.26,
-    "ir_nominal": 355886421.43,
-    "ir_corrigido": 852609370.96
+    "bruto_nominal": 2072674671.3,
+    "bruto_corrigido": 4935063258.83,
+    "ir_nominal": 356344425.04,
+    "ir_corrigido": 853068672.87
   }
 }

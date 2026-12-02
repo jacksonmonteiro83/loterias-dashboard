@@ -1,18 +1,18 @@
 {
   "loteria": "maismilionaria",
   "nome": "+Milionária",
-  "atualizado_em": "2026-12-01T22:37:38-03:00",
-  "data_corrente": "2026-12-01",
-  "concursos": 407,
-  "ultimo_concurso": 407,
-  "data_ultimo_concurso": "2026-11-13",
+  "atualizado_em": "2026-12-02T07:57:04-03:00",
+  "data_corrente": "2026-12-02",
+  "concursos": 411,
+  "ultimo_concurso": 411,
+  "data_ultimo_concurso": "2026-11-27",
   "selic_ate": "2026-12-01",
   "regras_ir_conferidas": true,
   "regras_ir_pendentes": [],
   "totais": {
-    "bruto_nominal": 1262512044.76,
-    "bruto_corrigido": 1635615346.33,
-    "ir_nominal": 180352511.34,
-    "ir_corrigido": 231528928.24
+    "bruto_nominal": 1270745461.73,
+    "bruto_corrigido": 1643871106.42,
+    "ir_nominal": 180843932.57,
+    "ir_corrigido": 232021711.29
   }
 }

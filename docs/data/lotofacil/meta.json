@@ -1,18 +1,18 @@
 {
   "loteria": "lotofacil",
   "nome": "Lotofácil",
-  "atualizado_em": "2026-12-01T22:37:38-03:00",
-  "data_corrente": "2026-12-01",
-  "concursos": 3829,
-  "ultimo_concurso": 3829,
-  "data_ultimo_concurso": "2026-11-13",
+  "atualizado_em": "2026-12-02T07:57:04-03:00",
+  "data_corrente": "2026-12-02",
+  "concursos": 3843,
+  "ultimo_concurso": 3843,
+  "data_ultimo_concurso": "2026-12-01",
   "selic_ate": "2026-12-01",
   "regras_ir_conferidas": true,
   "regras_ir_pendentes": [],
   "totais": {
-    "bruto_nominal": 34110632556.96,
-    "bruto_corrigido": 84154724569.77,
-    "ir_nominal": 2792077863.15,
-    "ir_corrigido": 6862282440.48
+    "bruto_nominal": 34237664752.62,
+    "bruto_corrigido": 84282112594.03,
+    "ir_nominal": 2801705090.91,
+    "ir_corrigido": 6871936925.31
   }
 }

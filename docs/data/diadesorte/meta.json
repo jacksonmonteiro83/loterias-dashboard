@@ -1,18 +1,18 @@
 {
   "loteria": "diadesorte",
   "nome": "Dia de Sorte",
-  "atualizado_em": "2026-12-01T22:37:38-03:00",
-  "data_corrente": "2026-12-01",
-  "concursos": 1347,
-  "ultimo_concurso": 1347,
-  "data_ultimo_concurso": "2026-11-13",
+  "atualizado_em": "2026-12-02T07:57:04-03:00",
+  "data_corrente": "2026-12-02",
+  "concursos": 1361,
+  "ultimo_concurso": 1361,
+  "data_ultimo_concurso": "2026-12-01",
   "selic_ate": "2026-12-01",
   "regras_ir_conferidas": true,
   "regras_ir_pendentes": [],
   "totais": {
-    "bruto_nominal": 1043089407.5,
-    "bruto_corrigido": 1743754207.61,
-    "ir_nominal": 125072259.85,
-    "ir_corrigido": 208920598.13
+    "bruto_nominal": 1051899711.95,
+    "bruto_corrigido": 1752589315.52,
+    "ir_nominal": 126023012.42,
+    "ir_corrigido": 209873775.11
   }
 }

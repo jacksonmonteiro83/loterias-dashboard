@@ -1,11 +1,11 @@
 {
   "loteria": "quina",
   "nome": "Quina",
-  "atualizado_em": "2026-12-01T22:37:38-03:00",
-  "data_corrente": "2026-12-01",
-  "concursos": 7167,
-  "ultimo_concurso": 7167,
-  "data_ultimo_concurso": "2026-11-13",
+  "atualizado_em": "2026-12-02T07:57:04-03:00",
+  "data_corrente": "2026-12-02",
+  "concursos": 7175,
+  "ultimo_concurso": 7175,
+  "data_ultimo_concurso": "2026-12-01",
   "selic_ate": "2026-12-01",
   "regras_ir_conferidas": false,
   "regras_ir_pendentes": [
@@ -15,9 +15,9 @@
     }
   ],
   "totais": {
-    "bruto_nominal": 17423086200.11,
-    "bruto_corrigido": 83324033307.01,
-    "ir_nominal": 3429161718.43,
-    "ir_corrigido": 20521869339.85
+    "bruto_nominal": 17535455342.21,
+    "bruto_corrigido": 83436589149.16,
+    "ir_nominal": 3458579758.87,
+    "ir_corrigido": 20551333907.89
   }
 }

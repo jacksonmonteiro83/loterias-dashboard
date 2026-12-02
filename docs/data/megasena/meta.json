@@ -1,18 +1,18 @@
 {
   "loteria": "megasena",
   "nome": "Mega-Sena",
-  "atualizado_em": "2026-12-01T22:37:38-03:00",
-  "data_corrente": "2026-12-01",
-  "concursos": 3085,
-  "ultimo_concurso": 3085,
-  "data_ultimo_concurso": "2026-11-12",
+  "atualizado_em": "2026-12-02T07:57:04-03:00",
+  "data_corrente": "2026-12-02",
+  "concursos": 3093,
+  "ultimo_concurso": 3093,
+  "data_ultimo_concurso": "2026-12-01",
   "selic_ate": "2026-12-01",
   "regras_ir_conferidas": true,
   "regras_ir_pendentes": [],
   "totais": {
-    "bruto_nominal": 46012244939.5,
-    "bruto_corrigido": 174388313299.14,
-    "ir_nominal": 10703630405.76,
-    "ir_corrigido": 44894219145.14
+    "bruto_nominal": 46042468466.41,
+    "bruto_corrigido": 174418615116.52,
+    "ir_nominal": 10707103792.58,
+    "ir_corrigido": 44897701559.29
   }
 }

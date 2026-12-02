@@ -1,18 +1,18 @@
 {
   "loteria": "lotomania",
   "nome": "Lotomania",
-  "atualizado_em": "2026-12-01T22:37:38-03:00",
-  "data_corrente": "2026-12-01",
-  "concursos": 2999,
-  "ultimo_concurso": 2999,
-  "data_ultimo_concurso": "2026-11-13",
+  "atualizado_em": "2026-12-02T07:57:04-03:00",
+  "data_corrente": "2026-12-02",
+  "concursos": 3005,
+  "ultimo_concurso": 3005,
+  "data_ultimo_concurso": "2026-11-30",
   "selic_ate": "2026-12-01",
   "regras_ir_conferidas": true,
   "regras_ir_pendentes": [],
   "totais": {
-    "bruto_nominal": 5296648706.35,
-    "bruto_corrigido": 28848497951.43,
-    "ir_nominal": 1153956120.8,
-    "ir_corrigido": 7457350795.74
+    "bruto_nominal": 5301120763.38,
+    "bruto_corrigido": 28852980866.56,
+    "ir_nominal": 1154352647.22,
+    "ir_corrigido": 7457748276.14
   }
 }
